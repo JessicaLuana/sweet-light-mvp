@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sweet Light — Precificação & Encomendas</title>
+  <style>
+    :root {
+      --primary: #d84a7e;
+      --primary-dark: #b53564;
+      --primary-light: #fce8f0;
+      --bg: #fdf7f9;
+      --card: #ffffff;
+      --text: #331e26;
+      --muted: #7a5c67;
+      --border: #f0dce4;
+      --success: #1f9d68;
+      --success-bg: #e6f7ef;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --info: #2563eb;
+      --info-bg: #eff6ff;
+      --shadow: 0 4px 14px rgba(51, 30, 38, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #efe6ea;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0,0,0,0.08);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #ec6f9d);
+      color: #fff;
+      padding: 20px 18px 18px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 12px rgba(216, 74, 126, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    header p {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .badge-mvp {
+      background: rgba(255,255,255,0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+      padding: 16px 14px 92px;
+      overflow-y: auto;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 9px 6px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--primary);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 82px 76px;
+      gap: 8px;
+    }
+
+    .flavor-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 9px;
+    }
+
+    .flavor-row {
+      display: grid;
+      grid-template-columns: 1fr 68px 72px;
+      gap: 7px;
+      align-items: end;
+    }
+
+    .flavor-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .info-banner {
+      background: var(--info-bg);
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .sobra-banner {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    .result-box {
+      background: linear-gradient(135deg, #fff0f6, #ffffff);
+      border: 1.5px solid #f4bfd3;
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .metric {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+
+    .metric span {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.04rem;
+      margin-top: 3px;
+      color: var(--text);
+    }
+
+    .metric.highlight {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .metric.highlight span, .metric.highlight strong {
+      color: #fff;
+    }
+
+    .metric.profit strong {
+      color: var(--success);
+    }
+
+    .breakdown {
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(216, 74, 126, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      margin-top: 8px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 0.82rem;
+      padding: 10px;
+    }
+
+    /* Insumos */
+    .insumo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .insumo-item:last-child { border-bottom: none; }
+
+    .insumo-info strong { display: block; font-size: 0.85rem; }
+    .insumo-info span { font-size: 0.72rem; color: var(--muted); }
+
+    .insumo-price { display: flex; align-items: center; gap: 5px; }
+    .insumo-price input {
+      width: 72px;
+      padding: 7px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .del-btn {
+      background: #fff0f4;
+      border: 1px solid #f5c6d6;
+      color: #c24162;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Pedidos */
+    .order-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .order-client { font-weight: 700; font-size: 0.94rem; }
+    .order-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+    .status-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .st-orcamento { background: var(--info-bg); color: var(--info); }
+    .st-sinal { background: var(--warning-bg); color: var(--warning); }
+    .st-producao { background: var(--primary-light); color: var(--primary-dark); }
+    .st-entregue { background: var(--success-bg); color: var(--success); }
+
+    .order-values {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      margin: 8px 0;
+    }
+
+    .frete-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      color: #475569;
+    }
+
+    .frete-inline input {
+      width: 92px;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      text-align: right;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .status-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .status-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 9px;
+      padding: 7px 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .status-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px 12px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .nav-btn .icon { font-size: 1.25rem; }
+    .nav-btn.active { color: var(--primary); }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 50;
+    }
+
+    .toast.show { opacity: 1; }
+    .empty-state { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 24px 12px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>Sweet Light</h1>
+          <p>Calculadora de Produção & Encomendas</p>
+        </div>
+        <span class="badge-mvp">Versão 1.0</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- ABA 1: CALCULADORA -->
+      <section id="tab-calc" class="tab-section active">
+        <div class="card">
+          <div class="card-title">
+            <span>Montagem do Cento</span>
+            <small style="color:var(--primary-dark);font-weight:600;">Rendimento por sabor</small>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="calc-grama">Gramatura padrão (g)</label>
+              <input id="calc-grama" type="number" min="8" max="40" value="15" oninput="recalcularRendimentosPorGrama()" />
+              <div class="hint">Ajusta o rendimento de cada sabor</div>
+            </div>
+            <div class="field">
+              <label for="calc-margem">Margem de Lucro (%)</label>
+              <input id="calc-margem" type="text" inputmode="decimal" value="100" oninput="calcular()" />
+              <div class="hint">Sobre o custo exato</div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:2px;">
+            <label>Quantos sabores no cento? (máx. 3)</label>
+            <div class="seg-control">
+              <button type="button" class="seg-btn" id="btn-sab-1" onclick="setNumSabores(1)">1 Sabor</button>
+              <button type="button" class="seg-btn active" id="btn-sab-2" onclick="setNumSabores(2)">2 Sabores</button>
+              <button type="button" class="seg-btn" id="btn-sab-3" onclick="setNumSabores(3)">3 Sabores</button>
+            </div>
+          </div>
+
+          <div id="sabores-container"></div>
+
+          <div class="field" style="margin-top:8px; margin-bottom:0;">
+            <label for="calc-gas">Gás + Energia / Cento (R$)</label>
+            <input id="calc-gas" type="text" inputmode="decimal" value="8,50" oninput="calcular()" />
+            <div class="hint">Apenas custo de produção (sem frete)</div>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div class="card-title" style="margin-bottom:8px;">
+            <span>Valor de Produção (Sem Frete)</span>
+            <small id="res-total-doces" style="color:var(--muted);font-weight:600;">100 doces</small>
+          </div>
+
+          <div class="result-grid">
+            <div class="metric">
+              <span>Custo Exato (o que leva)</span>
+              <strong id="res-custo">R$ 0,00</strong>
+            </div>
+            <div class="metric highlight">
+              <span>Preço de Venda</span>
+              <strong id="res-venda">R$ 0,00</strong>
+            </div>
+            <div class="metric profit">
+              <span>Lucro Líquido</span>
+              <strong id="res-lucro">R$ 0,00</strong>
+            </div>
+            <div class="metric">
+              <span>Sinal Obrigatório (50%)</span>
+              <strong id="res-sinal">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="breakdown" id="res-detalhe"></div>
+
+          <div class="info-banner">
+            <strong>Frete (Uber Entrega):</strong> não entra no valor de produção. O valor final só é fechado na hora da entrega, pois varia conforme dia, horário e endereço.
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="salvarComoPedido()">
+            + Registrar Encomenda
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="copiarWhatsApp()">
+            Copiar Orçamento para WhatsApp
+          </button>
+
+          <div class="sobra-banner" id="res-sobra"></div>
+        </div>
+      </section>
+
+      <!-- ABA 2: INSUMOS -->
+      <section id="tab-insumos" class="tab-section">
+        <div class="card">
+          <div class="card-title">
+            <span>Insumos Cadastrados</span>
+            <small style="color:var(--success);font-weight:600;">Dinâmico</small>
+          </div>
+          <p class="hint" style="margin-bottom:10px;">
+            Altere preços, remova itens ou cadastre novos insumos abaixo. Os cálculos da Calculadora atualizam na hora.
+          </p>
+          <div id="lista-insumos"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Adicionar Novo Insumo</div>
+          <div class="field">
+            <label for="novo-insumo-nome">Nome e Embalagem</label>
+            <input id="novo-insumo-nome" type="text" placeholder="Ex: Açúcar Cristal (1kg)" />
+          </div>
+          <div class="row-3">
+            <div class="field">
+              <label for="novo-insumo-preco">Preço Pago (R$)</label>
+              <input id="novo-insumo-preco" type="text" inputmode="decimal" placeholder="5,90" />
+            </div>
+            <div class="field">
+              <label for="novo-insumo-peso">Qtd Emb.</label>
+              <input id="novo-insumo-peso" type="number" min="1" placeholder="1000" />
+            </div>
+            <div class="field">
+              <label for="novo-insumo-un">Unidade</label>
+              <select id="novo-insumo-un">
+                <option value="g">g</option>
+                <option value="ml">ml</option>
+                <option value="un">un</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="adicionarInsumo()">+ Adicionar Insumo</button>
+          <button type="button" class="btn btn-outline" onclick="restaurarPadrao()">Restaurar Lista Padrão</button>
+        </div>
+      </section>
+
+      <!-- ABA 3: PEDIDOS -->
+      <section id="tab-pedidos" class="tab-section">
+        <div class="card">
+          <div class="card-title">Nova Encomenda</div>
+          <div class="row-2">
+            <div class="field">
+              <label for="ped-cliente">Cliente</label>
+              <input id="ped-cliente" type="text" placeholder="Nome do cliente" />
+            </div>
+            <div class="field">
+              <label for="ped-data">Data de Entrega</label>
+              <input id="ped-data" type="date" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="ped-sabores">Sabores e Quantidades</label>
+            <input id="ped-sabores" type="text" placeholder="Ex: 50 Brigadeiro + 50 Beijinho" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="ped-valor">Valor dos Doces (R$)</label>
+              <input id="ped-valor" type="text" inputmode="decimal" placeholder="110,00" />
+            </div>
+            <div class="field">
+              <label for="ped-frete">Uber — Pré-cálculo (Opcional)</label>
+              <input id="ped-frete" type="text" inputmode="decimal" placeholder="A calcular no dia" />
+            </div>
+          </div>
+          <p class="hint" style="margin-top:-6px; margin-bottom:10px;">
+            Você pode deixar o Uber em branco ou colocar uma estimativa e atualizar o valor exato na hora da entrega direto no cartão do pedido.
+          </p>
+          <div class="field">
+            <label for="ped-pagto">Forma de Pagamento</label>
+            <select id="ped-pagto">
+              <option value="Pix">Pix</option>
+              <option value="Dinheiro">Dinheiro</option>
+              <option value="Transferência / TED">Transferência / TED</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="criarPedidoManual()">Salvar Encomenda</button>
+        </div>
+
+        <div id="lista-pedidos"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" onclick="mudarAba('calc', this)">
+        <span class="icon">🧮</span>
+        <span>Calculadora</span>
+      </button>
+      <button type="button" class="nav-btn" onclick="mudarAba('insumos', this)">
+        <span class="icon">🥣</span>
+        <span>Insumos</span>
+      </button>
+      <button type="button" class="nav-btn" onclick="mudarAba('pedidos', this)">
+        <span class="icon">📦</span>
+        <span>Pedidos</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast">Atualizado!</div>
+
+  <script>
+    // Insumos reais da Sweet Light (cardápio atual: Brigadeiro, Beijinho e Cajuzinho)
+    const INSUMOS_PADRAO = [
+      { key: "leite_cond", nome: "Leite Condensado Italac (395g)", peso: 395, un: "g", preco: 6.50 },
+      { key: "creme_leite", nome: "Creme de Leite Italac (200g)", peso: 200, un: "g", preco: 3.60 },
+      { key: "choc_po", nome: "Chocolate em pó 50% Melken (500g)", peso: 500, un: "g", preco: 22.00 },
+      { key: "granulado", nome: "Granulado Dona Jura (500g)", peso: 500, un: "g", preco: 14.50 },
+      { key: "coco", nome: "Coco Flocado (500g)", peso: 500, un: "g", preco: 18.00 },
+      { key: "amendoim", nome: "Amendoim Torrado Moído (500g)", peso: 500, un: "g", preco: 13.00 },
+      { key: "manteiga", nome: "Margarina / Manteiga (500g)", peso: 500, un: "g", preco: 10.00 },
+      { key: "forminha", nome: "Forminha (Pacote 100 un)", peso: 100, un: "un", preco: 4.50 },
+      { key: "embalagem", nome: "Embalagem Retangular (1 un/cento)", peso: 1, un: "un", preco: 6.00 }
+    ];
+
+    // Cada receita tem seu peso final estimado de massa pronta (em gramas) para 1 lata de leite condensado:
+    // - Brigadeiro Tradicional: apura mais no fogo e o cacau adiciona pouco volume (~495g -> ~33 un de 15g)
+    // - Beijinho: coco flocado absorve umidade e adiciona volume (~540g -> ~36 un de 15g)
+    // - Cajuzinho: amendoim moído adiciona bastante massa seca e perde pouca água (~600g -> ~40 un de 15g)
+    const RECEITAS = {
+      brigadeiro: {
+        nome: "Brigadeiro Tradicional",
+        massaProntaG: 495,
+        itens: { leite_cond: 395, creme_leite: 200, choc_po: 40, manteiga: 15, granulado: 90 }
+      },
+      beijinho: {
+        nome: "Beijinho",
+        massaProntaG: 540,
+        itens: { leite_cond: 395, creme_leite: 200, coco: 80, manteiga: 15 }
+      },
+      cajuzinho: {
+        nome: "Cajuzinho",
+        massaProntaG: 600,
+        itens: { leite_cond: 395, creme_leite: 200, amendoim: 120, choc_po: 20, manteiga: 15 }
+      }
+    };
+
+    const STATUS_LIST = [
+      "Orçamento Enviado",
+      "Aguardando 50% de Sinal",
+      "Em Produção",
+      "Pronto / Entregue"
+    ];
+
+    const PEDIDOS_PADRAO = [
+      {
+        id: 101,
+        cliente: "Mariana Costa",
+        data: "2026-11-28",
+        sabores: "50x Brigadeiro Tradicional + 50x Beijinho",
+        valor: 112.80,
+        frete: 0,
+        pagamento: "Pix",
+        status: "Aguardando 50% de Sinal"
+      },
+      {
+        id: 102,
+        cliente: "Carlos Eduardo",
+        data: "2026-11-30",
+        sabores: "34x Brigadeiro Tradicional + 33x Beijinho + 33x Cajuzinho",
+        valor: 109.50,
+        frete: 0,
+        pagamento: "Pix",
+        status: "Em Produção"
+      }
+    ];
+
+    let insumos = JSON.parse(localStorage.getItem("sweetlight_v1_insumos")) || JSON.parse(JSON.stringify(INSUMOS_PADRAO));
+    let pedidos = JSON.parse(localStorage.getItem("sweetlight_v1_pedidos")) || JSON.parse(JSON.stringify(PEDIDOS_PADRAO));
+
+    let numSabores = 2;
+    let saboresSelecionados = [
+      { receita: "brigadeiro", qtd: 50, rend: 33 },
+      { receita: "beijinho", qtd: 50, rend: 36 },
+      { receita: "cajuzinho", qtd: 0, rend: 40 }
+    ];
+
+    let ultimoCalc = { resumoSabores: "", totalDoces: 100, grama: 15, custo: 0, venda: 0, lucro: 0, sinal: 0 };
+
+    function parseNum(val) {
+      if (typeof val === "number") return val;
+      const clean = String(val || "0").replace(/[^0-9.,-]/g, "").replace(",", ".");
+      const n = parseFloat(clean);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function fmtBRL(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function getInsumo(key) {
+      return insumos.find(i => i.key === key) || { peso: 1, preco: 0 };
+    }
+
+    function custoReceita(receitaKey) {
+      const rec = RECEITAS[receitaKey];
+      if (!rec) return 0;
+      let total = 0;
+      for (const [key, qtdUsada] of Object.entries(rec.itens)) {
+        const ins = getInsumo(key);
+        if (ins.peso > 0) {
+          total += (ins.preco / ins.peso) * qtdUsada;
+        }
+      }
+      return total;
+    }
+
+    function rendimentoSugerido(receitaKey, grama) {
+      const rec = RECEITAS[receitaKey];
+      if (!rec) return 33;
+      return Math.max(1, Math.round(rec.massaProntaG / grama));
+    }
+
+    function recalcularRendimentosPorGrama() {
+      const grama = Math.max(8, parseNum(document.getElementById("calc-grama").value) || 15);
+      saboresSelecionados.forEach(s => {
+        s.rend = rendimentoSugerido(s.receita, grama);
+      });
+      renderSabores();
+      calcular();
+    }
+
+    function setNumSabores(n) {
+      numSabores = n;
+      [1, 2, 3].forEach(i => {
+        document.getElementById("btn-sab-" + i).classList.toggle("active", i === n);
+      });
+      if (n === 1) {
+        saboresSelecionados[0].qtd = 100;
+      } else if (n === 2) {
+        saboresSelecionados[0].qtd = 50;
+        saboresSelecionados[1].qtd = 50;
+      } else {
+        saboresSelecionados[0].qtd = 34;
+        saboresSelecionados[1].qtd = 33;
+        saboresSelecionados[2].qtd = 33;
+      }
+      renderSabores();
+      calcular();
+    }
+
+    function renderSabores() {
+      const container = document.getElementById("sabores-container");
+      let html = "";
+      const optionsHtml = (selectedKey) => Object.entries(RECEITAS).map(([k, r]) =>
+        `<option value="${k}" ${k === selectedKey ? "selected" : ""}>${r.nome}</option>`
+      ).join("");
+
+      for (let i = 0; i < numSabores; i++) {
+        const s = saboresSelecionados[i];
+        html += `
+          <div class="flavor-box">
+            <div class="flavor-row">
+              <div class="field" style="margin-bottom:0;">
+                <label>Sabor ${i + 1}</label>
+                <select onchange="alterarSabor(${i}, this.value)">
+                  ${optionsHtml(s.receita)}
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>Qtd (un)</label>
+                <input type="number" min="1" value="${s.qtd}" oninput="alterarQtdSabor(${i}, this.value)" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>Rende/lata</label>
+                <input type="number" min="10" max="80" value="${s.rend}" oninput="alterarRendSabor(${i}, this.value)" />
+              </div>
+            </div>
+            <div class="flavor-meta" id="meta-sabor-${i}"></div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function alterarSabor(idx, receitaKey) {
+      const grama = Math.max(8, parseNum(document.getElementById("calc-grama").value) || 15);
+      saboresSelecionados[idx].receita = receitaKey;
+      saboresSelecionados[idx].rend = rendimentoSugerido(receitaKey, grama);
+      renderSabores();
+      calcular();
+    }
+
+    function alterarQtdSabor(idx, val) {
+      saboresSelecionados[idx].qtd = Math.max(0, parseInt(val) || 0);
+      calcular();
+    }
+
+    function alterarRendSabor(idx, val) {
+      saboresSelecionados[idx].rend = Math.max(1, parseInt(val) || 1);
+      calcular();
+    }
+
+    function calcular() {
+      const grama = Math.max(8, parseNum(document.getElementById("calc-grama").value) || 15);
+      const gasCento = parseNum(document.getElementById("calc-gas").value);
+      const margemPct = parseNum(document.getElementById("calc-margem").value);
+
+      const insForminha = getInsumo("forminha");
+      const custoForminhaUnit = insForminha.peso > 0 ? insForminha.preco / insForminha.peso : 0;
+      const insEmbalagem = getInsumo("embalagem");
+      const custoEmbUnit = insEmbalagem.peso > 0 ? insEmbalagem.preco / insEmbalagem.peso : 0;
+
+      let totalDoces = 0;
+      let custoDocesProporcional = 0;
+      let custoPanelaTotal = 0;
+      let totalSobras = 0;
+      let linhasPanela = [];
+      let nomesResumo = [];
+
+      for (let i = 0; i < numSabores; i++) {
+        const s = saboresSelecionados[i];
+        const rec = RECEITAS[s.receita];
+        const rendSabor = Math.max(1, s.rend || 33);
+        const cRec = custoReceita(s.receita);
+        const cUnitMassa = cRec / rendSabor;
+        const cSaborLevado = cUnitMassa * s.qtd;
+
+        const receitasNecessarias = s.qtd > 0 ? Math.ceil(s.qtd / rendSabor) : 0;
+        const docesProduzidos = receitasNecessarias * rendSabor;
+        const sobra = Math.max(0, docesProduzidos - s.qtd);
+
+        totalDoces += s.qtd;
+        custoDocesProporcional += cSaborLevado;
+        custoPanelaTotal += receitasNecessarias * cRec;
+        totalSobras += sobra;
+
+        nomesResumo.push(`${s.qtd}x ${rec.nome}`);
+        linhasPanela.push(`• ${rec.nome}: <strong>${receitasNecessarias} lata(s)</strong> (rende ${docesProduzidos} un${sobra > 0 ? `, sobram ${sobra}` : ""})`);
+
+        const metaEl = document.getElementById("meta-sabor-" + i);
+        if (metaEl) {
+          metaEl.innerHTML = `<span>1 lata (${rendSabor} un): ${fmtBRL(cRec)} (${fmtBRL(cUnitMassa)}/un)</span><strong>${fmtBRL(cSaborLevado)}</strong>`;
+        }
+      }
+
+      const caixasNecessarias = Math.max(1, Math.ceil(totalDoces / 100));
+      const custoForminhas = custoForminhaUnit * totalDoces;
+      const custoEmbalagens = custoEmbUnit * caixasNecessarias;
+      const custoGas = gasCento * (totalDoces / 100);
+
+      const custoExato = custoDocesProporcional + custoForminhas + custoEmbalagens + custoGas;
+      const precoVenda = custoExato * (1 + margemPct / 100);
+      const lucro = precoVenda - custoExato;
+      const margemSobreVenda = precoVenda > 0 ? (lucro / precoVenda) * 100 : 0;
+      const sinal = precoVenda * 0.5;
+
+      document.getElementById("res-total-doces").textContent = `${totalDoces} doces (${grama}g)`;
+      document.getElementById("res-custo").textContent = fmtBRL(custoExato);
+      document.getElementById("res-venda").textContent = fmtBRL(precoVenda);
+      document.getElementById("res-lucro").textContent = `${fmtBRL(lucro)} (${margemSobreVenda.toFixed(0)}%)`;
+      document.getElementById("res-sinal").textContent = fmtBRL(sinal);
+
+      document.getElementById("res-detalhe").innerHTML =
+        `<strong>Composição do Custo Exato (${totalDoces} un):</strong><br>` +
+        `Ingredientes proporcionais: <strong>${fmtBRL(custoDocesProporcional)}</strong><br>` +
+        `Forminhas (${totalDoces} un) + Embalagem (${caixasNecessarias} un): <strong>${fmtBRL(custoForminhas + custoEmbalagens)}</strong><br>` +
+        `Gás/Energia de produção: <strong>${fmtBRL(custoGas)}</strong>`;
+
+      const desembolsoExtra = Math.max(0, custoPanelaTotal - custoDocesProporcional);
+      document.getElementById("res-sobra").innerHTML =
+        `<strong>Planejamento de Panela (Uso Interno):</strong><br>${linhasPanela.join("<br>")}<br>` +
+        (totalSobras > 0
+          ? `<div style="margin-top:5px;">Sobram <strong>${totalSobras} docinhos</strong> (~${fmtBRL(desembolsoExtra)} em massa para pronta-entrega/degustação). O cliente paga apenas pelos <strong>${totalDoces} doces</strong> que leva.</div>`
+          : `<div style="margin-top:5px;">Aproveitamento total (sem sobras relevantes).</div>`);
+
+      ultimoCalc = {
+        resumoSabores: nomesResumo.join(" + "),
+        totalDoces,
+        grama,
+        custo: custoExato,
+        venda: precoVenda,
+        lucro,
+        sinal
+      };
+    }
+
+    function copiarWhatsApp() {
+      const texto = `Olá! Segue o orçamento da Sweet Light:\n` +
+        `🍬 Pedido (${ultimoCalc.totalDoces} un • ${ultimoCalc.grama}g): ${ultimoCalc.resumoSabores}\n` +
+        `💰 Valor dos doces: ${fmtBRL(ultimoCalc.venda)}\n` +
+        `✅ Sinal para confirmar (50%): ${fmtBRL(ultimoCalc.sinal)}\n` +
+        `🚗 Entrega (Uber Entrega): valor fechado na hora da entrega conforme dia, horário e endereço.\n` +
+        `📲 Pagamento: Pix, Dinheiro ou Transferência.`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(texto).then(() => showToast("Orçamento copiado!"));
+      } else {
+        showToast("Orçamento pronto!");
+      }
+    }
+
+    function salvarComoPedido() {
+      document.getElementById("ped-sabores").value = ultimoCalc.resumoSabores;
+      document.getElementById("ped-valor").value = ultimoCalc.venda.toFixed(2).replace(".", ",");
+      document.getElementById("ped-frete").value = "";
+      const navBtns = document.querySelectorAll(".nav-btn");
+      mudarAba("pedidos", navBtns[2]);
+      document.getElementById("ped-cliente").focus();
+      showToast("Informe o cliente e salve!");
+    }
+
+    function mudarAba(aba, btn) {
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + aba).classList.add("active");
+      btn.classList.add("active");
+      if (aba === "insumos") renderInsumos();
+      if (aba === "pedidos") renderPedidos();
+      if (aba === "calc") calcular();
+    }
+
+    function renderInsumos() {
+      const el = document.getElementById("lista-insumos");
+      if (!insumos.length) {
+        el.innerHTML = '<div class="empty-state">Nenhum insumo cadastrado. Adicione abaixo ou restaure o padrão.</div>';
+        return;
+      }
+      el.innerHTML = insumos.map((item, idx) => {
+        const custoUnit = item.peso > 0 ? item.preco / item.peso : 0;
+        const labelUnit = item.un === "un"
+          ? `${fmtBRL(custoUnit)} / un`
+          : `${fmtBRL(custoUnit * 100)} / 100${item.un}`;
+        return `
+          <div class="insumo-item">
+            <div class="insumo-info">
+              <strong>${item.nome}</strong>
+              <span>${item.peso}${item.un} • ${labelUnit}</span>
+            </div>
+            <div class="insumo-price">
+              <span style="font-size:0.76rem;color:var(--muted);">R$</span>
+              <input type="text" inputmode="decimal" value="${item.preco.toFixed(2).replace('.', ',')}"
+                onchange="atualizarPrecoInsumo(${idx}, this.value)" />
+              <button type="button" class="del-btn" title="Remover insumo" onclick="removerInsumo(${idx})">×</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function atualizarPrecoInsumo(idx, valor) {
+      insumos[idx].preco = parseNum(valor);
+      localStorage.setItem("sweetlight_v1_insumos", JSON.stringify(insumos));
+      renderInsumos();
+      calcular();
+      showToast("Preço atualizado!");
+    }
+
+    function removerInsumo(idx) {
+      const nome = insumos[idx].nome;
+      insumos.splice(idx, 1);
+      localStorage.setItem("sweetlight_v1_insumos", JSON.stringify(insumos));
+      renderInsumos();
+      calcular();
+      showToast("Removido: " + nome);
+    }
+
+    function adicionarInsumo() {
+      const nome = document.getElementById("novo-insumo-nome").value.trim();
+      const preco = parseNum(document.getElementById("novo-insumo-preco").value);
+      const peso = parseNum(document.getElementById("novo-insumo-peso").value);
+      const un = document.getElementById("novo-insumo-un").value;
+
+      if (!nome || peso <= 0) {
+        showToast("Informe nome e quantidade da embalagem!");
+        return;
+      }
+
+      const key = "custom_" + Date.now();
+      insumos.push({ key, nome, peso, un, preco });
+      localStorage.setItem("sweetlight_v1_insumos", JSON.stringify(insumos));
+
+      document.getElementById("novo-insumo-nome").value = "";
+      document.getElementById("novo-insumo-preco").value = "";
+      document.getElementById("novo-insumo-peso").value = "";
+      renderInsumos();
+      showToast("Insumo adicionado!");
+    }
+
+    function restaurarPadrao() {
+      insumos = JSON.parse(JSON.stringify(INSUMOS_PADRAO));
+      localStorage.setItem("sweetlight_v1_insumos", JSON.stringify(insumos));
+      renderInsumos();
+      calcular();
+      showToast("Insumos restaurados!");
+    }
+
+    function criarPedidoManual() {
+      const cliente = document.getElementById("ped-cliente").value.trim();
+      const data = document.getElementById("ped-data").value || "A combinar";
+      const sabores = document.getElementById("ped-sabores").value.trim();
+      const valor = parseNum(document.getElementById("ped-valor").value);
+      const frete = parseNum(document.getElementById("ped-frete").value);
+      const pagamento = document.getElementById("ped-pagto").value;
+
+      if (!cliente || !sabores || valor <= 0) {
+        showToast("Preencha cliente, sabores e valor!");
+        return;
+      }
+
+      pedidos.unshift({
+        id: Date.now(),
+        cliente,
+        data,
+        sabores,
+        valor,
+        frete,
+        pagamento,
+        status: "Orçamento Enviado"
+      });
+      localStorage.setItem("sweetlight_v1_pedidos", JSON.stringify(pedidos));
+
+      document.getElementById("ped-cliente").value = "";
+      document.getElementById("ped-sabores").value = "";
+      document.getElementById("ped-valor").value = "";
+      document.getElementById("ped-frete").value = "";
+      renderPedidos();
+      showToast("Encomenda salva!");
+    }
+
+    function atualizarFretePedido(idx, val) {
+      pedidos[idx].frete = parseNum(val);
+      localStorage.setItem("sweetlight_v1_pedidos", JSON.stringify(pedidos));
+      renderPedidos();
+      showToast("Frete Uber atualizado!");
+    }
+
+    function removerPedido(idx) {
+      pedidos.splice(idx, 1);
+      localStorage.setItem("sweetlight_v1_pedidos", JSON.stringify(pedidos));
+      renderPedidos();
+      showToast("Pedido removido!");
+    }
+
+    function statusClass(st) {
+      if (st === "Orçamento Enviado") return "st-orcamento";
+      if (st === "Aguardando 50% de Sinal") return "st-sinal";
+      if (st === "Em Produção") return "st-producao";
+      return "st-entregue";
+    }
+
+    function alterarStatus(idx, novoStatus) {
+      pedidos[idx].status = novoStatus;
+      localStorage.setItem("sweetlight_v1_pedidos", JSON.stringify(pedidos));
+      renderPedidos();
+      showToast("Status: " + novoStatus);
+    }
+
+    function renderPedidos() {
+      const el = document.getElementById("lista-pedidos");
+      if (!pedidos.length) {
+        el.innerHTML = '<div class="empty-state">Nenhuma encomenda registrada ainda.</div>';
+        return;
+      }
+      el.innerHTML = pedidos.map((p, idx) => `
+        <div class="order-card">
+          <div class="order-header">
+            <div>
+              <div class="order-client">${p.cliente}</div>
+              <div class="order-meta">${p.sabores}<br>Entrega: ${p.data} • ${p.pagamento}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="status-pill ${statusClass(p.status)}">${p.status}</span>
+              <button type="button" class="del-btn" title="Excluir pedido" onclick="removerPedido(${idx})">×</button>
+            </div>
+          </div>
+          <div class="order-values">
+            <span>Doces: <strong>${fmtBRL(p.valor)}</strong></span>
+            <span>Sinal 50%: <strong>${fmtBRL(p.valor * 0.5)}</strong></span>
+            <span>Total c/ Uber: <strong>${p.frete > 0 ? fmtBRL(p.valor + p.frete) : "A definir"}</strong></span>
+          </div>
+          <div class="frete-inline">
+            <span>🚗 Uber (fechar na entrega):</span>
+            <input type="text" inputmode="decimal"
+              placeholder="A calcular"
+              value="${p.frete > 0 ? p.frete.toFixed(2).replace('.', ',') : ''}"
+              onchange="atualizarFretePedido(${idx}, this.value)" />
+          </div>
+          <div class="status-actions">
+            ${STATUS_LIST.map(st => `
+              <button type="button" class="status-btn ${p.status === st ? 'active' : ''}"
+                onclick="alterarStatus(${idx}, '${st}')">${st}</button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Inicialização
+    renderSabores();
+    calcular();
+    renderInsumos();
+    renderPedidos();
+  </script>
+</body>
+</html>
