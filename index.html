@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sweet Light — Precificação & Encomendas</title>
+  <title>Sweet Light v2.0 — Precificação, Receitas & Estoque</title>
   <style>
     :root {
       --primary: #d84a7e;
@@ -18,6 +18,8 @@
       --success-bg: #e6f7ef;
       --warning: #b45309;
       --warning-bg: #fef3c7;
+      --danger: #c81e1e;
+      --danger-bg: #fde8e8;
       --info: #2563eb;
       --info-bg: #eff6ff;
       --shadow: 0 4px 14px rgba(51, 30, 38, 0.06);
@@ -54,7 +56,7 @@
     header {
       background: linear-gradient(135deg, var(--primary), #ec6f9d);
       color: #fff;
-      padding: 20px 18px 18px;
+      padding: 18px 18px 16px;
       border-bottom-left-radius: 22px;
       border-bottom-right-radius: 22px;
       box-shadow: 0 4px 12px rgba(216, 74, 126, 0.25);
@@ -67,13 +69,13 @@
     }
 
     header h1 {
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 700;
       letter-spacing: -0.3px;
     }
 
     header p {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       opacity: 0.92;
       margin-top: 2px;
     }
@@ -83,12 +85,12 @@
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     main {
       flex: 1;
-      padding: 16px 14px 92px;
+      padding: 15px 14px 92px;
       overflow-y: auto;
     }
 
@@ -110,26 +112,27 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 13px;
       box-shadow: var(--shadow);
     }
 
     .card-title {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       color: var(--text);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .seg-control {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .seg-btn {
@@ -152,12 +155,12 @@
     }
 
     .field {
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .field label {
       display: block;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 4px;
@@ -165,10 +168,10 @@
 
     .field input, .field select {
       width: 100%;
-      padding: 10px 11px;
+      padding: 9px 11px;
       border: 1.5px solid var(--border);
       border-radius: 11px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--text);
       background: #fff;
       outline: none;
@@ -187,7 +190,7 @@
 
     .row-3 {
       display: grid;
-      grid-template-columns: 1fr 82px 76px;
+      grid-template-columns: 1fr 78px 72px;
       gap: 8px;
     }
 
@@ -201,7 +204,7 @@
 
     .flavor-row {
       display: grid;
-      grid-template-columns: 1fr 68px 72px;
+      grid-template-columns: 1fr 64px 72px;
       gap: 7px;
       align-items: end;
     }
@@ -228,9 +231,9 @@
       border: 1px solid #bfdbfe;
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       line-height: 1.4;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .sobra-banner {
@@ -248,14 +251,14 @@
       background: linear-gradient(135deg, #fff0f6, #ffffff);
       border: 1.5px solid #f4bfd3;
       border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 13px;
     }
 
     .result-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 10px;
     }
 
@@ -263,19 +266,19 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 11px;
+      padding: 9px 11px;
     }
 
     .metric span {
       display: block;
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       color: var(--muted);
       font-weight: 600;
     }
 
     .metric strong {
       display: block;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       margin-top: 3px;
       color: var(--text);
     }
@@ -299,24 +302,75 @@
       border: 1px dashed var(--border);
       border-radius: 11px;
       padding: 9px 11px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       line-height: 1.5;
     }
 
+    /* Lista discriminada de insumos da encomenda */
+    .bom-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 11px;
+    }
+
+    .bom-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 0;
+      border-bottom: 1px solid #f7eaf0;
+      font-size: 0.74rem;
+    }
+
+    .bom-row:last-child { border-bottom: none; }
+
+    .bom-left strong { display: block; color: var(--text); font-size: 0.76rem; }
+    .bom-left span { color: var(--muted); font-size: 0.7rem; }
+
+    .bom-right { text-align: right; white-space: nowrap; }
+    .bom-right strong { display: block; color: var(--text); font-size: 0.76rem; }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-ok { background: var(--success-bg); color: var(--success); }
+    .pill-low { background: var(--warning-bg); color: var(--warning); }
+    .pill-out { background: var(--danger-bg); color: var(--danger); }
+    .pill-info { background: var(--info-bg); color: var(--info); }
+
     .btn {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 15px;
       border: none;
       border-radius: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: transform 0.1s;
     }
 
@@ -339,34 +393,26 @@
       border: 1.5px solid var(--border);
       color: var(--muted);
       margin-top: 8px;
-      font-size: 0.82rem;
-      padding: 10px;
+      font-size: 0.81rem;
+      padding: 9px;
     }
 
-    /* Insumos */
-    .insumo-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 8px;
+    .btn-mini {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--primary-dark);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .insumo-item:last-child { border-bottom: none; }
-
-    .insumo-info strong { display: block; font-size: 0.85rem; }
-    .insumo-info span { font-size: 0.72rem; color: var(--muted); }
-
-    .insumo-price { display: flex; align-items: center; gap: 5px; }
-    .insumo-price input {
-      width: 72px;
-      padding: 7px 8px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.85rem;
-      text-align: right;
-      font-weight: 600;
+    .btn-mini.edit {
+      background: var(--info-bg);
+      border-color: #bfdbfe;
+      color: var(--info);
     }
 
     .del-btn {
@@ -385,12 +431,132 @@
       flex-shrink: 0;
     }
 
+    /* Receitas (CRUD) */
+    .recipe-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .recipe-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .recipe-top strong { font-size: 0.9rem; color: var(--text); display: block; }
+    .recipe-top span { font-size: 0.72rem; color: var(--muted); }
+
+    .recipe-actions { display: flex; align-items: center; gap: 5px; }
+
+    .recipe-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .recipe-tag {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .ing-draft-list {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin: 8px 0 10px;
+    }
+
+    .ing-draft-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.77rem;
+    }
+
+    .ing-draft-item:last-child { border-bottom: none; }
+
+    /* Insumos + Estoque */
+    .stock-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stock-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .stock-stat span { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+    .stock-stat strong { display: block; font-size: 1rem; margin-top: 2px; }
+
+    .insumo-card {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .insumo-card:last-child { border-bottom: none; }
+
+    .insumo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .insumo-info strong { display: block; font-size: 0.85rem; }
+    .insumo-info span { font-size: 0.71rem; color: var(--muted); }
+
+    .insumo-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 7px;
+      align-items: end;
+    }
+
+    .mini-field label {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .mini-field input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: right;
+      color: var(--text);
+    }
+
     /* Pedidos */
     .order-card {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
@@ -403,13 +569,13 @@
       gap: 8px;
     }
 
-    .order-client { font-weight: 700; font-size: 0.94rem; }
-    .order-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .order-client { font-weight: 700; font-size: 0.93rem; }
+    .order-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
 
     .status-pill {
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -427,7 +593,7 @@
       background: var(--bg);
       padding: 8px 10px;
       border-radius: 10px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       margin: 8px 0;
     }
 
@@ -439,18 +605,18 @@
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 7px 10px;
-      margin-bottom: 10px;
-      font-size: 0.76rem;
+      padding: 6px 10px;
+      margin-bottom: 9px;
+      font-size: 0.75rem;
       color: #475569;
     }
 
     .frete-inline input {
-      width: 92px;
+      width: 90px;
       padding: 5px 8px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       text-align: right;
       font-weight: 600;
       color: var(--text);
@@ -468,7 +634,7 @@
       background: #fff;
       border-radius: 9px;
       padding: 7px 6px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -480,6 +646,7 @@
       color: var(--primary-dark);
     }
 
+    /* Bottom Nav (4 abas) */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -488,8 +655,8 @@
       background: #fff;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 8px 6px 12px;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 7px 4px 11px;
       z-index: 20;
     }
 
@@ -499,15 +666,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       color: var(--muted);
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 600;
       cursor: pointer;
       padding: 4px 0;
     }
 
-    .nav-btn .icon { font-size: 1.25rem; }
+    .nav-btn .icon { font-size: 1.2rem; }
     .nav-btn.active { color: var(--primary); }
 
     .toast {
@@ -519,16 +686,18 @@
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s;
       z-index: 50;
+      text-align: center;
+      max-width: 90%;
     }
 
     .toast.show { opacity: 1; }
-    .empty-state { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 24px 12px; }
+    .empty-state { text-align: center; color: var(--muted); font-size: 0.83rem; padding: 18px 10px; }
   </style>
 </head>
 <body>
@@ -537,9 +706,9 @@
       <div class="header-top">
         <div>
           <h1>Sweet Light</h1>
-          <p>Calculadora de Produção & Encomendas</p>
+          <p>Precificação, Receitas & Estoque</p>
         </div>
-        <span class="badge-mvp">Versão 1.0</span>
+        <span class="badge-mvp">Versão 2.0</span>
       </div>
     </header>
 
@@ -549,14 +718,14 @@
         <div class="card">
           <div class="card-title">
             <span>Montagem do Cento</span>
-            <small style="color:var(--primary-dark);font-weight:600;">Rendimento por sabor</small>
+            <small style="color:var(--primary-dark);font-weight:600;">Rendimento por receita</small>
           </div>
 
           <div class="row-2">
             <div class="field">
               <label for="calc-grama">Gramatura padrão (g)</label>
               <input id="calc-grama" type="number" min="8" max="40" value="15" oninput="recalcularRendimentosPorGrama()" />
-              <div class="hint">Ajusta o rendimento de cada sabor</div>
+              <div class="hint">Ajusta o rendimento dos sabores</div>
             </div>
             <div class="field">
               <label for="calc-margem">Margem de Lucro (%)</label>
@@ -610,12 +779,21 @@
 
           <div class="breakdown" id="res-detalhe"></div>
 
+          <!-- NOVO v2.0: LISTA DISCRIMINADA DE INSUMOS POR ENCOMENDA -->
+          <div class="bom-box">
+            <div class="bom-title">
+              <span>📋 Insumos usados nesta encomenda</span>
+              <span class="pill pill-info" id="bom-badge-estoque">Conferido</span>
+            </div>
+            <div id="res-lista-insumos"></div>
+          </div>
+
           <div class="info-banner">
-            <strong>Frete (Uber Entrega):</strong> não entra no valor de produção. O valor final só é fechado na hora da entrega, pois varia conforme dia, horário e endereço.
+            <strong>Frete (Uber Entrega):</strong> não entra no valor de produção. O valor final só é fechado na hora da entrega, conforme dia, horário e endereço.
           </div>
 
           <button type="button" class="btn btn-primary" onclick="salvarComoPedido()">
-            + Registrar Encomenda
+            + Registrar Encomenda (c/ Baixa de Estoque)
           </button>
           <button type="button" class="btn btn-secondary" onclick="copiarWhatsApp()">
             Copiar Orçamento para WhatsApp
@@ -625,15 +803,66 @@
         </div>
       </section>
 
-      <!-- ABA 2: INSUMOS -->
+      <!-- ABA 2: RECEITAS (NOVO v2.0 - CRUD COMPLETO DE SABORES) -->
+      <section id="tab-receitas" class="tab-section">
+        <div class="card">
+          <div class="card-title">
+            <span>Sabores & Fichas Técnicas</span>
+            <small style="color:var(--primary-dark);font-weight:600;" id="count-receitas">3 sabores</small>
+          </div>
+          <p class="hint" style="margin-bottom:10px;">
+            Cadastre, edite ou exclua sabores. Cada receita define seus próprios insumos e rendimento para alimentar a Calculadora automaticamente.
+          </p>
+          <div id="lista-receitas"></div>
+        </div>
+
+        <div class="card" id="card-form-receita">
+          <div class="card-title">
+            <span id="form-receita-titulo">Cadastrar Novo Sabor</span>
+            <button type="button" class="btn-mini" id="btn-cancelar-edicao" style="display:none;" onclick="cancelarEdicaoReceita()">Cancelar</button>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="rec-nome">Nome do Sabor</label>
+              <input id="rec-nome" type="text" placeholder="Ex: Ninho c/ Nutella" />
+            </div>
+            <div class="field">
+              <label for="rec-rend">Rende (un de 15g)</label>
+              <input id="rec-rend" type="number" min="5" max="200" value="33" oninput="renderDraftIngredientes()" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:6px;">
+            <label>Adicionar ingrediente à receita</label>
+            <div class="row-3">
+              <select id="rec-ing-select"></select>
+              <input id="rec-ing-qtd" type="text" inputmode="decimal" placeholder="Qtd" />
+              <button type="button" class="btn-mini" style="height:38px;" onclick="adicionarIngredienteDraft()">+ Add</button>
+            </div>
+            <div class="hint">Informe a quantidade na mesma unidade do insumo (g, ml ou un).</div>
+          </div>
+
+          <div class="ing-draft-list" id="rec-draft-list"></div>
+
+          <div class="hint" id="rec-preview-custo" style="margin-bottom:10px;font-weight:600;color:var(--text);"></div>
+
+          <button type="button" class="btn btn-primary" onclick="salvarReceita()">Salvar Sabor</button>
+        </div>
+      </section>
+
+      <!-- ABA 3: INSUMOS & ESTOQUE -->
       <section id="tab-insumos" class="tab-section">
         <div class="card">
           <div class="card-title">
-            <span>Insumos Cadastrados</span>
-            <small style="color:var(--success);font-weight:600;">Dinâmico</small>
+            <span>Insumos & Controle de Estoque</span>
+            <small style="color:var(--success);font-weight:600;">Tempo real</small>
           </div>
-          <p class="hint" style="margin-bottom:10px;">
-            Altere preços, remova itens ou cadastre novos insumos abaixo. Os cálculos da Calculadora atualizam na hora.
+
+          <div class="stock-summary" id="stock-summary"></div>
+
+          <p class="hint" style="margin-bottom:8px;">
+            Atualize preços, edite o saldo ou toque em <strong>+1 Emb.</strong> quando fizer compras. Ao mover um pedido para <em>Em Produção</em>, o estoque é descontado automaticamente.
           </p>
           <div id="lista-insumos"></div>
         </div>
@@ -642,16 +871,16 @@
           <div class="card-title">Adicionar Novo Insumo</div>
           <div class="field">
             <label for="novo-insumo-nome">Nome e Embalagem</label>
-            <input id="novo-insumo-nome" type="text" placeholder="Ex: Açúcar Cristal (1kg)" />
+            <input id="novo-insumo-nome" type="text" placeholder="Ex: Leite Ninho (380g)" />
           </div>
           <div class="row-3">
             <div class="field">
-              <label for="novo-insumo-preco">Preço Pago (R$)</label>
-              <input id="novo-insumo-preco" type="text" inputmode="decimal" placeholder="5,90" />
+              <label for="novo-insumo-preco">Preço (R$)</label>
+              <input id="novo-insumo-preco" type="text" inputmode="decimal" placeholder="19,50" />
             </div>
             <div class="field">
               <label for="novo-insumo-peso">Qtd Emb.</label>
-              <input id="novo-insumo-peso" type="number" min="1" placeholder="1000" />
+              <input id="novo-insumo-peso" type="number" min="1" placeholder="380" />
             </div>
             <div class="field">
               <label for="novo-insumo-un">Unidade</label>
@@ -662,12 +891,35 @@
               </select>
             </div>
           </div>
+          <div class="field">
+            <label for="novo-insumo-estoque">Estoque Inicial (na unidade escolhida)</label>
+            <input id="novo-insumo-estoque" type="number" min="0" placeholder="Deixe vazio para 1 embalagem" />
+          </div>
           <button type="button" class="btn btn-primary" onclick="adicionarInsumo()">+ Adicionar Insumo</button>
-          <button type="button" class="btn btn-outline" onclick="restaurarPadrao()">Restaurar Lista Padrão</button>
+          <button type="button" class="btn btn-outline" onclick="restaurarPadrao()">Restaurar Dados Padrão (v2.0)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Segurança & Backup de Dados</span>
+            <small style="color:var(--info);font-weight:600;">Offline-First</small>
+          </div>
+          <p class="hint" style="margin-bottom:10px;">
+            Seus sabores, insumos e pedidos ficam salvos direto neste aparelho (sem risco de pausa por inatividade). Exporte uma cópia de segurança para guardar no WhatsApp ou Google Drive.
+          </p>
+          <div class="row-2">
+            <button type="button" class="btn btn-secondary" style="margin-top:0;font-size:0.8rem;padding:10px 8px;" onclick="exportarBackup()">
+              💾 Exportar Backup
+            </button>
+            <button type="button" class="btn btn-outline" style="margin-top:0;font-size:0.8rem;padding:10px 8px;color:var(--text);" onclick="document.getElementById('input-backup').click()">
+              📂 Restaurar Backup
+            </button>
+          </div>
+          <input type="file" id="input-backup" accept=".json,application/json" style="display:none;" onchange="importarBackup(event)" />
         </div>
       </section>
 
-      <!-- ABA 3: PEDIDOS -->
+      <!-- ABA 4: PEDIDOS -->
       <section id="tab-pedidos" class="tab-section">
         <div class="card">
           <div class="card-title">Nova Encomenda</div>
@@ -695,8 +947,8 @@
               <input id="ped-frete" type="text" inputmode="decimal" placeholder="A calcular no dia" />
             </div>
           </div>
-          <p class="hint" style="margin-top:-6px; margin-bottom:10px;">
-            Você pode deixar o Uber em branco ou colocar uma estimativa e atualizar o valor exato na hora da entrega direto no cartão do pedido.
+          <p class="hint" style="margin-top:-5px; margin-bottom:10px;">
+            Pedidos vindos da Calculadora guardam a lista de insumos e dão <strong>baixa automática no estoque</strong> quando você marca <em>Em Produção</em>.
           </p>
           <div class="field">
             <label for="ped-pagto">Forma de Pagamento</label>
@@ -718,6 +970,10 @@
         <span class="icon">🧮</span>
         <span>Calculadora</span>
       </button>
+      <button type="button" class="nav-btn" onclick="mudarAba('receitas', this)">
+        <span class="icon">🍬</span>
+        <span>Receitas</span>
+      </button>
       <button type="button" class="nav-btn" onclick="mudarAba('insumos', this)">
         <span class="icon">🥣</span>
         <span>Insumos</span>
@@ -732,40 +988,58 @@
   <div id="toast" class="toast">Atualizado!</div>
 
   <script>
-    // Insumos reais da Sweet Light (cardápio atual: Brigadeiro, Beijinho e Cajuzinho)
+    // ========================================================
+    // DADOS PADRÃO SWEET LIGHT (v2.0)
+    // ========================================================
     const INSUMOS_PADRAO = [
-      { key: "leite_cond", nome: "Leite Condensado Italac (395g)", peso: 395, un: "g", preco: 6.50 },
-      { key: "creme_leite", nome: "Creme de Leite Italac (200g)", peso: 200, un: "g", preco: 3.60 },
-      { key: "choc_po", nome: "Chocolate em pó 50% Melken (500g)", peso: 500, un: "g", preco: 22.00 },
-      { key: "granulado", nome: "Granulado Dona Jura (500g)", peso: 500, un: "g", preco: 14.50 },
-      { key: "coco", nome: "Coco Flocado (500g)", peso: 500, un: "g", preco: 18.00 },
-      { key: "amendoim", nome: "Amendoim Torrado Moído (500g)", peso: 500, un: "g", preco: 13.00 },
-      { key: "manteiga", nome: "Margarina / Manteiga (500g)", peso: 500, un: "g", preco: 10.00 },
-      { key: "forminha", nome: "Forminha (Pacote 100 un)", peso: 100, un: "un", preco: 4.50 },
-      { key: "embalagem", nome: "Embalagem Retangular (1 un/cento)", peso: 1, un: "un", preco: 6.00 }
+      { key: "leite_cond", nome: "Leite Condensado Italac (395g)", peso: 395, un: "g", preco: 6.50, estoque: 1580 },
+      { key: "creme_leite", nome: "Creme de Leite Italac (200g)", peso: 200, un: "g", preco: 3.60, estoque: 800 },
+      { key: "choc_po", nome: "Chocolate em pó 50% Melken (500g)", peso: 500, un: "g", preco: 22.00, estoque: 500 },
+      { key: "granulado", nome: "Granulado Dona Jura (500g)", peso: 500, un: "g", preco: 14.50, estoque: 500 },
+      { key: "coco", nome: "Coco Flocado (500g)", peso: 500, un: "g", preco: 18.00, estoque: 500 },
+      { key: "amendoim", nome: "Amendoim Torrado Moído (500g)", peso: 500, un: "g", preco: 13.00, estoque: 500 },
+      { key: "manteiga", nome: "Margarina / Manteiga (500g)", peso: 500, un: "g", preco: 10.00, estoque: 500 },
+      { key: "forminha", nome: "Forminha (Pacote 100 un)", peso: 100, un: "un", preco: 4.50, estoque: 300 },
+      { key: "embalagem", nome: "Embalagem Retangular (1 un/cento)", peso: 1, un: "un", preco: 6.00, estoque: 5 }
     ];
 
-    // Cada receita tem seu peso final estimado de massa pronta (em gramas) para 1 lata de leite condensado:
-    // - Brigadeiro Tradicional: apura mais no fogo e o cacau adiciona pouco volume (~495g -> ~33 un de 15g)
-    // - Beijinho: coco flocado absorve umidade e adiciona volume (~540g -> ~36 un de 15g)
-    // - Cajuzinho: amendoim moído adiciona bastante massa seca e perde pouca água (~600g -> ~40 un de 15g)
-    const RECEITAS = {
-      brigadeiro: {
+    const RECEITAS_PADRAO = [
+      {
+        id: "brigadeiro",
         nome: "Brigadeiro Tradicional",
-        massaProntaG: 495,
-        itens: { leite_cond: 395, creme_leite: 200, choc_po: 40, manteiga: 15, granulado: 90 }
+        rendimento15g: 33,
+        itens: [
+          { key: "leite_cond", qtd: 395 },
+          { key: "creme_leite", qtd: 200 },
+          { key: "choc_po", qtd: 40 },
+          { key: "manteiga", qtd: 15 },
+          { key: "granulado", qtd: 90 }
+        ]
       },
-      beijinho: {
+      {
+        id: "beijinho",
         nome: "Beijinho",
-        massaProntaG: 540,
-        itens: { leite_cond: 395, creme_leite: 200, coco: 80, manteiga: 15 }
+        rendimento15g: 36,
+        itens: [
+          { key: "leite_cond", qtd: 395 },
+          { key: "creme_leite", qtd: 200 },
+          { key: "coco", qtd: 80 },
+          { key: "manteiga", qtd: 15 }
+        ]
       },
-      cajuzinho: {
+      {
+        id: "cajuzinho",
         nome: "Cajuzinho",
-        massaProntaG: 600,
-        itens: { leite_cond: 395, creme_leite: 200, amendoim: 120, choc_po: 20, manteiga: 15 }
+        rendimento15g: 40,
+        itens: [
+          { key: "leite_cond", qtd: 395 },
+          { key: "creme_leite", qtd: 200 },
+          { key: "amendoim", qtd: 120 },
+          { key: "choc_po", qtd: 20 },
+          { key: "manteiga", qtd: 15 }
+        ]
       }
-    };
+    ];
 
     const STATUS_LIST = [
       "Orçamento Enviado",
@@ -778,36 +1052,43 @@
       {
         id: 101,
         cliente: "Mariana Costa",
-        data: "2026-11-28",
+        data: "2026-12-05",
         sabores: "50x Brigadeiro Tradicional + 50x Beijinho",
         valor: 112.80,
         frete: 0,
         pagamento: "Pix",
-        status: "Aguardando 50% de Sinal"
-      },
-      {
-        id: 102,
-        cliente: "Carlos Eduardo",
-        data: "2026-11-30",
-        sabores: "34x Brigadeiro Tradicional + 33x Beijinho + 33x Cajuzinho",
-        valor: 109.50,
-        frete: 0,
-        pagamento: "Pix",
-        status: "Em Produção"
+        status: "Aguardando 50% de Sinal",
+        consumo: { leite_cond: 1147, creme_leite: 581, choc_po: 61, manteiga: 44, granulado: 136, coco: 111, forminha: 100, embalagem: 1 },
+        estoqueBaixado: false
       }
     ];
 
-    let insumos = JSON.parse(localStorage.getItem("sweetlight_v1_insumos")) || JSON.parse(JSON.stringify(INSUMOS_PADRAO));
-    let pedidos = JSON.parse(localStorage.getItem("sweetlight_v1_pedidos")) || JSON.parse(JSON.stringify(PEDIDOS_PADRAO));
+    // ========================================================
+    // ESTADO & PERSISTÊNCIA (localStorage v2)
+    // ========================================================
+    let insumos = JSON.parse(localStorage.getItem("sweetlight_v2_insumos")) || JSON.parse(JSON.stringify(INSUMOS_PADRAO));
+    let receitas = JSON.parse(localStorage.getItem("sweetlight_v2_receitas")) || JSON.parse(JSON.stringify(RECEITAS_PADRAO));
+    let pedidos = JSON.parse(localStorage.getItem("sweetlight_v2_pedidos")) || JSON.parse(JSON.stringify(PEDIDOS_PADRAO));
 
     let numSabores = 2;
     let saboresSelecionados = [
-      { receita: "brigadeiro", qtd: 50, rend: 33 },
-      { receita: "beijinho", qtd: 50, rend: 36 },
-      { receita: "cajuzinho", qtd: 0, rend: 40 }
+      { receitaId: receitas[0]?.id || "", qtd: 50, rend: receitas[0]?.rendimento15g || 33 },
+      { receitaId: receitas[1]?.id || receitas[0]?.id || "", qtd: 50, rend: receitas[1]?.rendimento15g || 36 },
+      { receitaId: receitas[2]?.id || receitas[0]?.id || "", qtd: 0, rend: receitas[2]?.rendimento15g || 40 }
     ];
 
-    let ultimoCalc = { resumoSabores: "", totalDoces: 100, grama: 15, custo: 0, venda: 0, lucro: 0, sinal: 0 };
+    let ultimoCalc = { resumoSabores: "", totalDoces: 100, grama: 15, custo: 0, venda: 0, lucro: 0, sinal: 0, consumo: {} };
+    let consumoPendentePedido = null;
+
+    // Estado do formulário de Receitas (CRUD)
+    let editandoReceitaId = null;
+    let draftIngredientes = [];
+
+    function salvarStorage() {
+      localStorage.setItem("sweetlight_v2_insumos", JSON.stringify(insumos));
+      localStorage.setItem("sweetlight_v2_receitas", JSON.stringify(receitas));
+      localStorage.setItem("sweetlight_v2_pedidos", JSON.stringify(pedidos));
+    }
 
     function parseNum(val) {
       if (typeof val === "number") return val;
@@ -820,40 +1101,51 @@
       return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
+    function fmtQtd(qtd, un) {
+      if (un === "un") return `${Math.ceil(qtd)} un`;
+      return `${Math.round(qtd)}${un}`;
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
+      setTimeout(() => t.classList.remove("show"), 2400);
     }
 
     function getInsumo(key) {
-      return insumos.find(i => i.key === key) || { peso: 1, preco: 0 };
+      return insumos.find(i => i.key === key) || null;
     }
 
-    function custoReceita(receitaKey) {
-      const rec = RECEITAS[receitaKey];
+    function getReceita(id) {
+      return receitas.find(r => r.id === id) || receitas[0] || null;
+    }
+
+    function custoReceita(rec) {
       if (!rec) return 0;
       let total = 0;
-      for (const [key, qtdUsada] of Object.entries(rec.itens)) {
-        const ins = getInsumo(key);
-        if (ins.peso > 0) {
-          total += (ins.preco / ins.peso) * qtdUsada;
+      rec.itens.forEach(it => {
+        const ins = getInsumo(it.key);
+        if (ins && ins.peso > 0) {
+          total += (ins.preco / ins.peso) * it.qtd;
         }
-      }
+      });
       return total;
     }
 
-    function rendimentoSugerido(receitaKey, grama) {
-      const rec = RECEITAS[receitaKey];
+    function rendimentoPorGrama(rec, grama) {
       if (!rec) return 33;
-      return Math.max(1, Math.round(rec.massaProntaG / grama));
+      return Math.max(1, Math.round(rec.rendimento15g * (15 / grama)));
     }
 
+    // ========================================================
+    // ABA 1: CALCULADORA + LISTA DISCRIMINADA DE INSUMOS
+    // ========================================================
     function recalcularRendimentosPorGrama() {
       const grama = Math.max(8, parseNum(document.getElementById("calc-grama").value) || 15);
       saboresSelecionados.forEach(s => {
-        s.rend = rendimentoSugerido(s.receita, grama);
+        const rec = getReceita(s.receitaId);
+        if (rec) s.rend = rendimentoPorGrama(rec, grama);
       });
       renderSabores();
       calcular();
@@ -880,29 +1172,34 @@
 
     function renderSabores() {
       const container = document.getElementById("sabores-container");
+      if (!receitas.length) {
+        container.innerHTML = '<div class="empty-state">Cadastre ao menos um sabor na aba Receitas.</div>';
+        return;
+      }
       let html = "";
-      const optionsHtml = (selectedKey) => Object.entries(RECEITAS).map(([k, r]) =>
-        `<option value="${k}" ${k === selectedKey ? "selected" : ""}>${r.nome}</option>`
-      ).join("");
-
       for (let i = 0; i < numSabores; i++) {
         const s = saboresSelecionados[i];
+        if (!getReceita(s.receitaId)) {
+          s.receitaId = receitas[0].id;
+          s.rend = receitas[0].rendimento15g;
+        }
+        const optionsHtml = receitas.map(r =>
+          `<option value="${r.id}" ${r.id === s.receitaId ? "selected" : ""}>${r.nome}</option>`
+        ).join("");
         html += `
           <div class="flavor-box">
             <div class="flavor-row">
               <div class="field" style="margin-bottom:0;">
                 <label>Sabor ${i + 1}</label>
-                <select onchange="alterarSabor(${i}, this.value)">
-                  ${optionsHtml(s.receita)}
-                </select>
+                <select onchange="alterarSabor(${i}, this.value)">${optionsHtml}</select>
               </div>
               <div class="field" style="margin-bottom:0;">
                 <label>Qtd (un)</label>
-                <input type="number" min="1" value="${s.qtd}" oninput="alterarQtdSabor(${i}, this.value)" />
+                <input type="number" min="0" value="${s.qtd}" oninput="alterarQtdSabor(${i}, this.value)" />
               </div>
               <div class="field" style="margin-bottom:0;">
-                <label>Rende/lata</label>
-                <input type="number" min="10" max="80" value="${s.rend}" oninput="alterarRendSabor(${i}, this.value)" />
+                <label>Rende/rec</label>
+                <input type="number" min="1" max="200" value="${s.rend}" oninput="alterarRendSabor(${i}, this.value)" />
               </div>
             </div>
             <div class="flavor-meta" id="meta-sabor-${i}"></div>
@@ -912,10 +1209,11 @@
       container.innerHTML = html;
     }
 
-    function alterarSabor(idx, receitaKey) {
+    function alterarSabor(idx, recId) {
       const grama = Math.max(8, parseNum(document.getElementById("calc-grama").value) || 15);
-      saboresSelecionados[idx].receita = receitaKey;
-      saboresSelecionados[idx].rend = rendimentoSugerido(receitaKey, grama);
+      const rec = getReceita(recId);
+      saboresSelecionados[idx].receitaId = recId;
+      saboresSelecionados[idx].rend = rendimentoPorGrama(rec, grama);
       renderSabores();
       calcular();
     }
@@ -931,14 +1229,15 @@
     }
 
     function calcular() {
+      if (!receitas.length) return;
       const grama = Math.max(8, parseNum(document.getElementById("calc-grama").value) || 15);
       const gasCento = parseNum(document.getElementById("calc-gas").value);
       const margemPct = parseNum(document.getElementById("calc-margem").value);
 
       const insForminha = getInsumo("forminha");
-      const custoForminhaUnit = insForminha.peso > 0 ? insForminha.preco / insForminha.peso : 0;
+      const custoForminhaUnit = (insForminha && insForminha.peso > 0) ? insForminha.preco / insForminha.peso : 0;
       const insEmbalagem = getInsumo("embalagem");
-      const custoEmbUnit = insEmbalagem.peso > 0 ? insEmbalagem.preco / insEmbalagem.peso : 0;
+      const custoEmbUnit = (insEmbalagem && insEmbalagem.peso > 0) ? insEmbalagem.preco / insEmbalagem.peso : 0;
 
       let totalDoces = 0;
       let custoDocesProporcional = 0;
@@ -946,14 +1245,25 @@
       let totalSobras = 0;
       let linhasPanela = [];
       let nomesResumo = [];
+      let consumoMapa = {}; // { insumoKey: qtdUsadaProporcional }
 
       for (let i = 0; i < numSabores; i++) {
         const s = saboresSelecionados[i];
-        const rec = RECEITAS[s.receita];
-        const rendSabor = Math.max(1, s.rend || 33);
-        const cRec = custoReceita(s.receita);
+        const rec = getReceita(s.receitaId);
+        if (!rec) continue;
+        const rendSabor = Math.max(1, s.rend || rec.rendimento15g);
+        const cRec = custoReceita(rec);
         const cUnitMassa = cRec / rendSabor;
         const cSaborLevado = cUnitMassa * s.qtd;
+        const fatorProporcional = s.qtd / rendSabor;
+
+        // Acumula insumos proporcionais desta encomenda
+        rec.itens.forEach(it => {
+          const qtdGasta = it.qtd * fatorProporcional;
+          if (qtdGasta > 0) {
+            consumoMapa[it.key] = (consumoMapa[it.key] || 0) + qtdGasta;
+          }
+        });
 
         const receitasNecessarias = s.qtd > 0 ? Math.ceil(s.qtd / rendSabor) : 0;
         const docesProduzidos = receitasNecessarias * rendSabor;
@@ -965,15 +1275,18 @@
         totalSobras += sobra;
 
         nomesResumo.push(`${s.qtd}x ${rec.nome}`);
-        linhasPanela.push(`• ${rec.nome}: <strong>${receitasNecessarias} lata(s)</strong> (rende ${docesProduzidos} un${sobra > 0 ? `, sobram ${sobra}` : ""})`);
+        linhasPanela.push(`• ${rec.nome}: <strong>${receitasNecessarias} receita(s)</strong> (rende ${docesProduzidos} un${sobra > 0 ? `, sobram ${sobra}` : ""})`);
 
         const metaEl = document.getElementById("meta-sabor-" + i);
         if (metaEl) {
-          metaEl.innerHTML = `<span>1 lata (${rendSabor} un): ${fmtBRL(cRec)} (${fmtBRL(cUnitMassa)}/un)</span><strong>${fmtBRL(cSaborLevado)}</strong>`;
+          metaEl.innerHTML = `<span>1 receita (${rendSabor} un): ${fmtBRL(cRec)} (${fmtBRL(cUnitMassa)}/un)</span><strong>${fmtBRL(cSaborLevado)}</strong>`;
         }
       }
 
-      const caixasNecessarias = Math.max(1, Math.ceil(totalDoces / 100));
+      const caixasNecessarias = totalDoces > 0 ? Math.max(1, Math.ceil(totalDoces / 100)) : 0;
+      if (insForminha && totalDoces > 0) consumoMapa["forminha"] = (consumoMapa["forminha"] || 0) + totalDoces;
+      if (insEmbalagem && caixasNecessarias > 0) consumoMapa["embalagem"] = (consumoMapa["embalagem"] || 0) + caixasNecessarias;
+
       const custoForminhas = custoForminhaUnit * totalDoces;
       const custoEmbalagens = custoEmbUnit * caixasNecessarias;
       const custoGas = gasCento * (totalDoces / 100);
@@ -996,6 +1309,45 @@
         `Forminhas (${totalDoces} un) + Embalagem (${caixasNecessarias} un): <strong>${fmtBRL(custoForminhas + custoEmbalagens)}</strong><br>` +
         `Gás/Energia de produção: <strong>${fmtBRL(custoGas)}</strong>`;
 
+      // Renderizar Lista Discriminada de Insumos (BOM) + checagem de estoque
+      const bomEl = document.getElementById("res-lista-insumos");
+      let faltantes = 0;
+      const linhasBom = Object.entries(consumoMapa).map(([key, qtd]) => {
+        const ins = getInsumo(key);
+        if (!ins) return "";
+        const custoItem = ins.peso > 0 ? (ins.preco / ins.peso) * qtd : 0;
+        const embEq = ins.peso > 0 ? (qtd / ins.peso) : 0;
+        const embTexto = ins.un === "un" ? "" : ` (≈ ${embEq.toFixed(1).replace(".", ",")} emb.)`;
+        const temEstoque = (ins.estoque || 0) >= qtd;
+        if (!temEstoque) faltantes++;
+        const faltaQtd = Math.max(0, qtd - (ins.estoque || 0));
+        const badgeEstoque = temEstoque
+          ? `<span class="pill pill-ok">Estoque OK</span>`
+          : `<span class="pill pill-out">Falta ${fmtQtd(faltaQtd, ins.un)}</span>`;
+        return `
+          <div class="bom-row">
+            <div class="bom-left">
+              <strong>${ins.nome.split("(")[0].trim()}</strong>
+              <span>Usa ${fmtQtd(qtd, ins.un)}${embTexto} • Estoque: ${fmtQtd(ins.estoque || 0, ins.un)}</span>
+            </div>
+            <div class="bom-right">
+              <strong>${fmtBRL(custoItem)}</strong>
+              ${badgeEstoque}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      bomEl.innerHTML = linhasBom || '<div class="hint">Selecione os sabores acima.</div>';
+      const badgeGeral = document.getElementById("bom-badge-estoque");
+      if (faltantes > 0) {
+        badgeGeral.className = "pill pill-out";
+        badgeGeral.textContent = `${faltantes} item(ns) sem estoque`;
+      } else {
+        badgeGeral.className = "pill pill-ok";
+        badgeGeral.textContent = "Estoque suficiente";
+      }
+
       const desembolsoExtra = Math.max(0, custoPanelaTotal - custoDocesProporcional);
       document.getElementById("res-sobra").innerHTML =
         `<strong>Planejamento de Panela (Uso Interno):</strong><br>${linhasPanela.join("<br>")}<br>` +
@@ -1010,16 +1362,22 @@
         custo: custoExato,
         venda: precoVenda,
         lucro,
-        sinal
+        sinal,
+        consumo: consumoMapa
       };
     }
 
     function copiarWhatsApp() {
-      const texto = `Olá! Segue o orçamento da Sweet Light:\n` +
-        `🍬 Pedido (${ultimoCalc.totalDoces} un • ${ultimoCalc.grama}g): ${ultimoCalc.resumoSabores}\n` +
-        `💰 Valor dos doces: ${fmtBRL(ultimoCalc.venda)}\n` +
-        `✅ Sinal para confirmar (50%): ${fmtBRL(ultimoCalc.sinal)}\n` +
-        `🚗 Entrega (Uber Entrega): valor fechado na hora da entrega conforme dia, horário e endereço.\n` +
+      const texto = `Olá! Segue o orçamento da Sweet Light:
+` +
+        `🍬 Pedido (${ultimoCalc.totalDoces} un • ${ultimoCalc.grama}g): ${ultimoCalc.resumoSabores}
+` +
+        `💰 Valor dos doces: ${fmtBRL(ultimoCalc.venda)}
+` +
+        `✅ Sinal para confirmar (50%): ${fmtBRL(ultimoCalc.sinal)}
+` +
+        `🚗 Entrega (Uber Entrega): valor fechado na hora da entrega conforme dia, horário e endereço.
+` +
         `📲 Pagamento: Pix, Dinheiro ou Transferência.`;
       if (navigator.clipboard) {
         navigator.clipboard.writeText(texto).then(() => showToast("Orçamento copiado!"));
@@ -1032,44 +1390,228 @@
       document.getElementById("ped-sabores").value = ultimoCalc.resumoSabores;
       document.getElementById("ped-valor").value = ultimoCalc.venda.toFixed(2).replace(".", ",");
       document.getElementById("ped-frete").value = "";
+      consumoPendentePedido = JSON.parse(JSON.stringify(ultimoCalc.consumo));
       const navBtns = document.querySelectorAll(".nav-btn");
-      mudarAba("pedidos", navBtns[2]);
+      mudarAba("pedidos", navBtns[3]);
       document.getElementById("ped-cliente").focus();
       showToast("Informe o cliente e salve!");
     }
 
-    function mudarAba(aba, btn) {
-      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + aba).classList.add("active");
-      btn.classList.add("active");
-      if (aba === "insumos") renderInsumos();
-      if (aba === "pedidos") renderPedidos();
-      if (aba === "calc") calcular();
+    // ========================================================
+    // ABA 2: RECEITAS (CRUD COMPLETO DE SABORES)
+    // ========================================================
+    function renderReceitas() {
+      document.getElementById("count-receitas").textContent = `${receitas.length} sabor(es)`;
+      const el = document.getElementById("lista-receitas");
+      if (!receitas.length) {
+        el.innerHTML = '<div class="empty-state">Nenhum sabor cadastrado. Crie o primeiro abaixo!</div>';
+      } else {
+        el.innerHTML = receitas.map(r => {
+          const cTotal = custoReceita(r);
+          const cUnit = r.rendimento15g > 0 ? cTotal / r.rendimento15g : 0;
+          const tags = r.itens.map(it => {
+            const ins = getInsumo(it.key);
+            if (!ins) return "";
+            return `<span class="recipe-tag">${ins.nome.split("(")[0].trim()}: ${fmtQtd(it.qtd, ins.un)}</span>`;
+          }).join("");
+          return `
+            <div class="recipe-card">
+              <div class="recipe-top">
+                <div>
+                  <strong>${r.nome}</strong>
+                  <span>Rende ${r.rendimento15g} un (15g) • Custo: ${fmtBRL(cTotal)} (${fmtBRL(cUnit)}/un)</span>
+                </div>
+                <div class="recipe-actions">
+                  <button type="button" class="btn-mini edit" onclick="editarReceita('${r.id}')">Editar</button>
+                  <button type="button" class="del-btn" title="Excluir sabor" onclick="excluirReceita('${r.id}')">×</button>
+                </div>
+              </div>
+              <div class="recipe-tags">${tags || '<span class="hint">Sem ingredientes vinculados</span>'}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Popular seletor de insumos no formulário
+      const sel = document.getElementById("rec-ing-select");
+      sel.innerHTML = insumos
+        .filter(i => i.key !== "forminha" && i.key !== "embalagem")
+        .map(i => `<option value="${i.key}">${i.nome.split("(")[0].trim()} (${i.un})</option>`)
+        .join("");
+      renderDraftIngredientes();
+    }
+
+    function adicionarIngredienteDraft() {
+      const key = document.getElementById("rec-ing-select").value;
+      const qtd = parseNum(document.getElementById("rec-ing-qtd").value);
+      if (!key || qtd <= 0) {
+        showToast("Informe o ingrediente e a quantidade!");
+        return;
+      }
+      const existente = draftIngredientes.find(d => d.key === key);
+      if (existente) {
+        existente.qtd = qtd;
+      } else {
+        draftIngredientes.push({ key, qtd });
+      }
+      document.getElementById("rec-ing-qtd").value = "";
+      renderDraftIngredientes();
+    }
+
+    function removerIngredienteDraft(idx) {
+      draftIngredientes.splice(idx, 1);
+      renderDraftIngredientes();
+    }
+
+    function renderDraftIngredientes() {
+      const el = document.getElementById("rec-draft-list");
+      const previewEl = document.getElementById("rec-preview-custo");
+      if (!draftIngredientes.length) {
+        el.innerHTML = '<div class="hint" style="text-align:center;">Nenhum ingrediente adicionado ainda.</div>';
+        previewEl.textContent = "";
+        return;
+      }
+      let custoTotal = 0;
+      el.innerHTML = draftIngredientes.map((d, idx) => {
+        const ins = getInsumo(d.key);
+        if (!ins) return "";
+        const cItem = ins.peso > 0 ? (ins.preco / ins.peso) * d.qtd : 0;
+        custoTotal += cItem;
+        return `
+          <div class="ing-draft-item">
+            <span><strong>${ins.nome.split("(")[0].trim()}</strong> — ${fmtQtd(d.qtd, ins.un)} (${fmtBRL(cItem)})</span>
+            <button type="button" class="del-btn" style="width:24px;height:24px;" onclick="removerIngredienteDraft(${idx})">×</button>
+          </div>
+        `;
+      }).join("");
+      const rend = Math.max(1, parseInt(document.getElementById("rec-rend").value) || 33);
+      previewEl.textContent = `Prévia: 1 receita custa ${fmtBRL(custoTotal)} (${fmtBRL(custoTotal / rend)} por doce de 15g)`;
+    }
+
+    function editarReceita(id) {
+      const rec = getReceita(id);
+      if (!rec) return;
+      editandoReceitaId = rec.id;
+      document.getElementById("form-receita-titulo").textContent = "Editando: " + rec.nome;
+      document.getElementById("btn-cancelar-edicao").style.display = "inline-block";
+      document.getElementById("rec-nome").value = rec.nome;
+      document.getElementById("rec-rend").value = rec.rendimento15g;
+      draftIngredientes = JSON.parse(JSON.stringify(rec.itens));
+      renderDraftIngredientes();
+      document.getElementById("card-form-receita").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function cancelarEdicaoReceita() {
+      editandoReceitaId = null;
+      document.getElementById("form-receita-titulo").textContent = "Cadastrar Novo Sabor";
+      document.getElementById("btn-cancelar-edicao").style.display = "none";
+      document.getElementById("rec-nome").value = "";
+      document.getElementById("rec-rend").value = 33;
+      draftIngredientes = [];
+      renderDraftIngredientes();
+    }
+
+    function salvarReceita() {
+      const nome = document.getElementById("rec-nome").value.trim();
+      const rend = Math.max(1, parseInt(document.getElementById("rec-rend").value) || 0);
+      if (!nome || rend <= 0 || !draftIngredientes.length) {
+        showToast("Informe nome, rendimento e ao menos 1 ingrediente!");
+        return;
+      }
+
+      if (editandoReceitaId) {
+        const idx = receitas.findIndex(r => r.id === editandoReceitaId);
+        if (idx >= 0) {
+          receitas[idx] = { id: editandoReceitaId, nome, rendimento15g: rend, itens: JSON.parse(JSON.stringify(draftIngredientes)) };
+        }
+        showToast("Sabor atualizado!");
+      } else {
+        receitas.push({
+          id: "rec_" + Date.now(),
+          nome,
+          rendimento15g: rend,
+          itens: JSON.parse(JSON.stringify(draftIngredientes))
+        });
+        showToast("Novo sabor cadastrado!");
+      }
+
+      salvarStorage();
+      cancelarEdicaoReceita();
+      renderReceitas();
+      recalcularRendimentosPorGrama();
+    }
+
+    function excluirReceita(id) {
+      if (receitas.length <= 1) {
+        showToast("Mantenha ao menos 1 sabor cadastrado.");
+        return;
+      }
+      receitas = receitas.filter(r => r.id !== id);
+      salvarStorage();
+      renderReceitas();
+      recalcularRendimentosPorGrama();
+      showToast("Sabor removido!");
+    }
+
+    // ========================================================
+    // ABA 3: INSUMOS & CONTROLE DE ESTOQUE
+    // ========================================================
+    function statusEstoque(ins) {
+      const est = ins.estoque || 0;
+      if (est <= 0) return { label: "Zerado", cls: "pill-out", tipo: "out" };
+      if (est < ins.peso) return { label: "Baixo", cls: "pill-low", tipo: "low" };
+      return { label: "Em estoque", cls: "pill-ok", tipo: "ok" };
     }
 
     function renderInsumos() {
+      let ok = 0, low = 0, out = 0;
+      insumos.forEach(i => {
+        const st = statusEstoque(i);
+        if (st.tipo === "ok") ok++;
+        else if (st.tipo === "low") low++;
+        else out++;
+      });
+
+      document.getElementById("stock-summary").innerHTML = `
+        <div class="stock-stat"><span>OK</span><strong style="color:var(--success);">${ok}</strong></div>
+        <div class="stock-stat"><span>Baixo</span><strong style="color:var(--warning);">${low}</strong></div>
+        <div class="stock-stat"><span>Zerado</span><strong style="color:var(--danger);">${out}</strong></div>
+      `;
+
       const el = document.getElementById("lista-insumos");
       if (!insumos.length) {
-        el.innerHTML = '<div class="empty-state">Nenhum insumo cadastrado. Adicione abaixo ou restaure o padrão.</div>';
+        el.innerHTML = '<div class="empty-state">Nenhum insumo cadastrado.</div>';
         return;
       }
+
       el.innerHTML = insumos.map((item, idx) => {
         const custoUnit = item.peso > 0 ? item.preco / item.peso : 0;
-        const labelUnit = item.un === "un"
-          ? `${fmtBRL(custoUnit)} / un`
-          : `${fmtBRL(custoUnit * 100)} / 100${item.un}`;
+        const labelUnit = item.un === "un" ? `${fmtBRL(custoUnit)} / un` : `${fmtBRL(custoUnit * 100)} / 100${item.un}`;
+        const st = statusEstoque(item);
         return `
-          <div class="insumo-item">
-            <div class="insumo-info">
-              <strong>${item.nome}</strong>
-              <span>${item.peso}${item.un} • ${labelUnit}</span>
+          <div class="insumo-card">
+            <div class="insumo-top">
+              <div class="insumo-info">
+                <strong>${item.nome}</strong>
+                <span>Emb: ${item.peso}${item.un} • ${labelUnit}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="pill ${st.cls}">${st.label}</span>
+                <button type="button" class="del-btn" title="Remover insumo" onclick="removerInsumo(${idx})">×</button>
+              </div>
             </div>
-            <div class="insumo-price">
-              <span style="font-size:0.76rem;color:var(--muted);">R$</span>
-              <input type="text" inputmode="decimal" value="${item.preco.toFixed(2).replace('.', ',')}"
-                onchange="atualizarPrecoInsumo(${idx}, this.value)" />
-              <button type="button" class="del-btn" title="Remover insumo" onclick="removerInsumo(${idx})">×</button>
+            <div class="insumo-controls">
+              <div class="mini-field">
+                <label>Preço (R$)</label>
+                <input type="text" inputmode="decimal" value="${item.preco.toFixed(2).replace('.', ',')}"
+                  onchange="atualizarPrecoInsumo(${idx}, this.value)" />
+              </div>
+              <div class="mini-field">
+                <label>Estoque (${item.un})</label>
+                <input type="number" min="0" value="${Math.round(item.estoque || 0)}"
+                  onchange="atualizarEstoqueInsumo(${idx}, this.value)" />
+              </div>
+              <button type="button" class="btn-mini" style="height:33px;" onclick="reporEmbalagem(${idx})">+1 Emb.</button>
             </div>
           </div>
         `;
@@ -1078,17 +1620,34 @@
 
     function atualizarPrecoInsumo(idx, valor) {
       insumos[idx].preco = parseNum(valor);
-      localStorage.setItem("sweetlight_v1_insumos", JSON.stringify(insumos));
+      salvarStorage();
       renderInsumos();
       calcular();
       showToast("Preço atualizado!");
     }
 
+    function atualizarEstoqueInsumo(idx, valor) {
+      insumos[idx].estoque = Math.max(0, parseNum(valor));
+      salvarStorage();
+      renderInsumos();
+      calcular();
+      showToast("Estoque atualizado!");
+    }
+
+    function reporEmbalagem(idx) {
+      insumos[idx].estoque = (insumos[idx].estoque || 0) + insumos[idx].peso;
+      salvarStorage();
+      renderInsumos();
+      calcular();
+      showToast(`+${insumos[idx].peso}${insumos[idx].un} adicionado ao estoque!`);
+    }
+
     function removerInsumo(idx) {
       const nome = insumos[idx].nome;
       insumos.splice(idx, 1);
-      localStorage.setItem("sweetlight_v1_insumos", JSON.stringify(insumos));
+      salvarStorage();
       renderInsumos();
+      renderReceitas();
       calcular();
       showToast("Removido: " + nome);
     }
@@ -1098,31 +1657,89 @@
       const preco = parseNum(document.getElementById("novo-insumo-preco").value);
       const peso = parseNum(document.getElementById("novo-insumo-peso").value);
       const un = document.getElementById("novo-insumo-un").value;
+      const estInput = document.getElementById("novo-insumo-estoque").value;
+      const estoque = estInput === "" ? peso : Math.max(0, parseNum(estInput));
 
       if (!nome || peso <= 0) {
         showToast("Informe nome e quantidade da embalagem!");
         return;
       }
 
-      const key = "custom_" + Date.now();
-      insumos.push({ key, nome, peso, un, preco });
-      localStorage.setItem("sweetlight_v1_insumos", JSON.stringify(insumos));
+      insumos.push({ key: "custom_" + Date.now(), nome, peso, un, preco, estoque });
+      salvarStorage();
 
       document.getElementById("novo-insumo-nome").value = "";
       document.getElementById("novo-insumo-preco").value = "";
       document.getElementById("novo-insumo-peso").value = "";
+      document.getElementById("novo-insumo-estoque").value = "";
       renderInsumos();
+      renderReceitas();
       showToast("Insumo adicionado!");
     }
 
     function restaurarPadrao() {
       insumos = JSON.parse(JSON.stringify(INSUMOS_PADRAO));
-      localStorage.setItem("sweetlight_v1_insumos", JSON.stringify(insumos));
+      receitas = JSON.parse(JSON.stringify(RECEITAS_PADRAO));
+      salvarStorage();
       renderInsumos();
-      calcular();
-      showToast("Insumos restaurados!");
+      renderReceitas();
+      recalcularRendimentosPorGrama();
+      showToast("Dados padrão v2.0 restaurados!");
     }
 
+    function exportarBackup() {
+      const payload = {
+        sistema: "Sweet Light",
+        versao: "2.0",
+        exportadoEm: new Date().toISOString(),
+        insumos,
+        receitas,
+        pedidos
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const hoje = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `sweet-light-backup-${hoje}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Backup exportado com sucesso!");
+    }
+
+    function importarBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.insumos) || !Array.isArray(data.receitas) || !Array.isArray(data.pedidos)) {
+            showToast("Arquivo de backup inválido!");
+            return;
+          }
+          insumos = data.insumos;
+          receitas = data.receitas;
+          pedidos = data.pedidos;
+          salvarStorage();
+          renderInsumos();
+          renderReceitas();
+          renderPedidos();
+          recalcularRendimentosPorGrama();
+          showToast("Backup restaurado com sucesso!");
+        } catch (err) {
+          showToast("Erro ao ler o arquivo JSON!");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    // ========================================================
+    // ABA 4: PEDIDOS + BAIXA AUTOMÁTICA DE ESTOQUE
+    // ========================================================
     function criarPedidoManual() {
       const cliente = document.getElementById("ped-cliente").value.trim();
       const data = document.getElementById("ped-data").value || "A combinar";
@@ -1144,9 +1761,12 @@
         valor,
         frete,
         pagamento,
-        status: "Orçamento Enviado"
+        status: "Orçamento Enviado",
+        consumo: consumoPendentePedido,
+        estoqueBaixado: false
       });
-      localStorage.setItem("sweetlight_v1_pedidos", JSON.stringify(pedidos));
+      consumoPendentePedido = null;
+      salvarStorage();
 
       document.getElementById("ped-cliente").value = "";
       document.getElementById("ped-sabores").value = "";
@@ -1158,14 +1778,14 @@
 
     function atualizarFretePedido(idx, val) {
       pedidos[idx].frete = parseNum(val);
-      localStorage.setItem("sweetlight_v1_pedidos", JSON.stringify(pedidos));
+      salvarStorage();
       renderPedidos();
       showToast("Frete Uber atualizado!");
     }
 
     function removerPedido(idx) {
       pedidos.splice(idx, 1);
-      localStorage.setItem("sweetlight_v1_pedidos", JSON.stringify(pedidos));
+      salvarStorage();
       renderPedidos();
       showToast("Pedido removido!");
     }
@@ -1178,10 +1798,27 @@
     }
 
     function alterarStatus(idx, novoStatus) {
-      pedidos[idx].status = novoStatus;
-      localStorage.setItem("sweetlight_v1_pedidos", JSON.stringify(pedidos));
+      const p = pedidos[idx];
+      p.status = novoStatus;
+      let msg = "Status: " + novoStatus;
+
+      // Baixa automática de estoque ao entrar em produção (uma única vez por pedido)
+      if ((novoStatus === "Em Produção" || novoStatus === "Pronto / Entregue") && p.consumo && !p.estoqueBaixado) {
+        Object.entries(p.consumo).forEach(([key, qtd]) => {
+          const ins = getInsumo(key);
+          if (ins) {
+            ins.estoque = Math.max(0, (ins.estoque || 0) - qtd);
+          }
+        });
+        p.estoqueBaixado = true;
+        msg = "Em Produção • Estoque descontado!";
+      }
+
+      salvarStorage();
       renderPedidos();
-      showToast("Status: " + novoStatus);
+      renderInsumos();
+      calcular();
+      showToast(msg);
     }
 
     function renderPedidos() {
@@ -1196,6 +1833,9 @@
             <div>
               <div class="order-client">${p.cliente}</div>
               <div class="order-meta">${p.sabores}<br>Entrega: ${p.data} • ${p.pagamento}</div>
+              ${p.estoqueBaixado
+                ? '<span class="pill pill-ok" style="margin-top:4px;">✓ Estoque baixado</span>'
+                : (p.consumo ? '<span class="pill pill-info" style="margin-top:4px;">Baixa automática ao produzir</span>' : '')}
             </div>
             <div style="display:flex;align-items:center;gap:6px;">
               <span class="status-pill ${statusClass(p.status)}">${p.status}</span>
@@ -1224,9 +1864,23 @@
       `).join("");
     }
 
-    // Inicialização
+    // ========================================================
+    // NAVEGAÇÃO & INICIALIZAÇÃO
+    // ========================================================
+    function mudarAba(aba, btn) {
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + aba).classList.add("active");
+      btn.classList.add("active");
+      if (aba === "receitas") renderReceitas();
+      if (aba === "insumos") renderInsumos();
+      if (aba === "pedidos") renderPedidos();
+      if (aba === "calc") { renderSabores(); calcular(); }
+    }
+
     renderSabores();
     calcular();
+    renderReceitas();
     renderInsumos();
     renderPedidos();
   </script>
